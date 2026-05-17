@@ -23,18 +23,18 @@ III_CONFIG="/opt/agentmemory/node_modules/@agentmemory/agentmemory/dist/iii-conf
 mkdir -p "$DATA_DIR"
 chown -R "$RUN_AS" "$DATA_DIR"
 
-cat > "$III_CONFIG" <<'EOF'
+cat > "$III_CONFIG" <<EOF
 workers:
   - name: iii-http
     config:
-      port: 3111
+      port: ${PORT:-3111}
       host: 0.0.0.0
       default_timeout: 180000
       cors:
         allowed_origins:
-          - "http://localhost:3111"
+          - "http://localhost:${PORT:-3111}"
           - "http://localhost:3113"
-          - "http://127.0.0.1:3111"
+          - "http://127.0.0.1:${PORT:-3111}"
           - "http://127.0.0.1:3113"
         allowed_methods: [GET, POST, PUT, DELETE, OPTIONS]
   - name: iii-state
